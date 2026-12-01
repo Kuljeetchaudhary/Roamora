@@ -1,0 +1,101 @@
+
+<% layout("/layouts/boilerplates.ejs") %>
+
+<body class="bg-[#F7F7F7]">
+
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-10 py-10">
+
+        <!-- Page Heading -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+
+            <div>
+                <h1 class="text-2xl font-bold text-[#222222] tracking-tight">
+                    Find your next stay
+                </h1>
+
+                <p class="text-sm text-[#717171] mt-1.5">
+                    Discover comfortable places for your next getaway.
+                </p>
+            </div>
+
+            <form method="GET" action="/listings/new">
+                <button
+                    class="bg-[#FF385C] hover:bg-[#E31C5F] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition duration-200 shadow-sm hover:shadow-md">
+                    + Create Listing
+                </button>
+            </form>
+
+        </div>
+
+        <!-- Listings Section -->
+        <div class="mb-5">
+            <h2 class="text-lg font-bold text-[#222222]">
+                Explore stays
+            </h2>
+        </div>
+
+        <!-- Listings Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-5 gap-y-8">
+
+            <% for(let listing of allListings){ %>
+
+                <!-- Listing Card -->
+                <div class="group min-w-0">
+
+                    <a href="/listings/<%= listing._id %>"
+                       class="block">
+
+                        <!-- Image -->
+                        <div class="relative w-full h-36 overflow-hidden rounded-xl bg-[#EBEBEB]">
+
+                            <% if(listing.image){ %>
+
+                                <img
+                                    src="<%= listing.image %>"
+                                    alt="<%= listing.title %>"
+                                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                >
+
+                            <% } else { %>
+
+                                <div class="w-full h-full flex items-center justify-center text-sm text-[#717171]">
+                                    Image unavailable
+                                </div>
+
+                            <% } %>
+
+                        </div>
+
+                        <!-- Listing Information -->
+                        <div class="pt-3">
+
+                            <h3 class="text-sm font-bold text-[#222222] truncate group-hover:text-[#FF385C] transition-colors">
+                                <%= listing.title %>
+                            </h3>
+
+                            <p class="text-xs text-[#717171] mt-1 truncate">
+                                <%= listing.location %>, <%= listing.country %>
+                            </p>
+
+                            <p class="text-sm text-[#222222] mt-2">
+                                <span class="font-bold">
+                                    ₹<%= Number(listing.price || 0).toLocaleString("en-IN") %>
+                                </span>
+                                <span class="text-[#717171] text-xs">
+                                    / night
+                                </span>
+                            </p>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </div>
+
+</body>

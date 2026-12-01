@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Roamora | Discover Your Next Escape</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body class="min-h-screen flex flex-col bg-[#FFFFFF] text-[#222222]">
+
+    <%- include("../includes/Navbar.ejs") %>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="flex-1 w-full">
+        <%- body %>
+    </main>
+
+  <%- include("../includes/footer.ejs") %>
+
+ 
+   <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="/Javascript/script.js"></script>
+
+</body>
+</html>

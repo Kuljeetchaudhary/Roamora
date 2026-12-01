@@ -1,0 +1,52 @@
+
+:root {
+    --primary: #FF385C;
+    --primary-hover: #E31C5F;
+    --text: #222222;
+    --muted: #717171;
+    --background: #FFFFFF;
+    --border: #EBEBEB;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Manrope', sans-serif;
+    color: var(--text);
+}
+
+
+/* Hide validation messages initially */
+.error-message,
+.success-message {
+    display: none;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* Show error when form has been submitted and field is invalid */
+.validate input:invalid + .error-message,
+.validate textarea:invalid + .error-message {
+    display: block;
+    color: #dc2626;
+}
+
+/* Show success when field is valid */
+.validate input:valid + .error-message,
+.validate textarea:valid + .error-message {
+    display: none;
+}
+
+.validate input:valid ~ .success-message,
+.validate textarea:valid ~ .success-message {
+    display: block;
+    color: #16a34a;
+}
+

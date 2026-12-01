@@ -1,0 +1,198 @@
+<% layout("/layouts/boilerplates.ejs") %>
+
+<body>
+    <div class="w-full max-w-3xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
+  <!-- Page Heading -->
+  <div class="mb-8">
+    <p class="text-sm font-semibold text-[#FF385C] mb-2">
+      ROAMORA / YOUR LISTINGS
+    </p>
+
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#222222]">
+      Edit your listing
+    </h1>
+
+    <p class="text-[#717171] mt-2 text-sm sm:text-base">
+      Update your property details and keep your listing information fresh.
+    </p>
+  </div>
+
+  <!-- Edit Form Card -->
+  <div
+    class="bg-white border border-[#EBEBEB] rounded-2xl p-5 sm:p-8 shadow-sm"
+  >
+    <form
+      method="POST"
+      action="/listings/edit/save/<%= listing._id %>"
+      class="space-y-6"
+      novalidate
+      id="needs-validation"
+    >
+      <!-- Title -->
+      <div>
+        <label
+          for="title"
+          class="block text-sm font-semibold text-[#222222] mb-2"
+        >
+          Listing Title
+        </label>
+
+        <input
+          id="title"
+          type="text"
+          placeholder="Enter a title"
+          required
+          name="title"
+          value="<%= listing.title%>"
+          class="w-full px-4 py-3 border border-[#DDDDDD] rounded-xl text-sm outline-none transition focus:border-[#FF385C] focus:ring-2 focus:ring-[#FF385C]/10"
+        />
+        <span class="error-message">Please enter a valid title.</span>
+        <span class="success-message">Looks good!</span>
+      </div>
+
+      <!-- Description -->
+      <div>
+        <label
+          for="description"
+          class="block text-sm font-semibold text-[#222222] mb-2"
+        >
+          Description
+        </label>
+
+        <textarea
+          id="description"
+          placeholder="Enter Description"
+          name="description"
+          required
+          rows="5"
+          class="w-full px-4 py-3 border border-[#DDDDDD] rounded-xl text-sm outline-none resize-y transition focus:border-[#FF385C] focus:ring-2 focus:ring-[#FF385C]/10"
+        >
+<%= listing.description %></textarea
+        >
+        <span class="error-message">Please enter a valid description.</span>
+        <span class="success-message">Looks good!</span>
+      </div>
+
+      <!-- Price -->
+      <div>
+        <label
+          for="price"
+          class="block text-sm font-semibold text-[#222222] mb-2"
+        >
+          Price
+        </label>
+
+        <div class="relative">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#717171]">
+            ₹
+          </span>
+
+          <input
+            id="price"
+            type="number"
+            placeholder="Enter Price"
+            name="price"
+            required
+            value="<%= listing.price%>"
+            class="w-full pl-9 pr-4 py-3 border border-[#DDDDDD] rounded-xl text-sm outline-none transition focus:border-[#FF385C] focus:ring-2 focus:ring-[#FF385C]/10"
+          />
+          <span class="error-message">Please enter a valid price.</span>
+          <span class="success-message">Looks good!</span>
+        </div>
+      </div>
+
+      <!-- Image -->
+      <div>
+        <label
+          for="image"
+          class="block text-sm font-semibold text-[#222222] mb-2"
+        >
+          Image URL
+        </label>
+
+        <input
+          id="image"
+          type="text"
+          placeholder="Enter Image Link/URL"
+          name="image"
+          required
+          value="<%= listing.image %>"
+          class="w-full px-4 py-3 border border-[#DDDDDD] rounded-xl text-sm outline-none transition focus:border-[#FF385C] focus:ring-2 focus:ring-[#FF385C]/10"
+        />
+
+        <p class="text-xs text-[#717171] mt-2">
+          Enter the URL of your updated listing image.
+        </p>
+        <span class="error-message">Please enter a valid image URL.</span>
+        <span class="success-message">Looks good!</span>
+      </div>
+
+      <!-- Country and Location -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label
+            for="country"
+            class="block text-sm font-semibold text-[#222222] mb-2"
+          >
+            Country
+          </label>
+
+          <input
+            id="country"
+            type="text"
+            placeholder="Enter Country"
+            name="country"
+            required
+            value="<%= listing.country%>"
+            class="w-full px-4 py-3 border border-[#DDDDDD] rounded-xl text-sm outline-none transition focus:border-[#FF385C] focus:ring-2 focus:ring-[#FF385C]/10"
+          />
+          <span class="error-message">Please enter a valid Country name.</span>
+          <span class="success-message">Looks good!</span>
+        </div>
+
+        <div>
+          <label
+            for="location"
+            class="block text-sm font-semibold text-[#222222] mb-2"
+          >
+            Location
+          </label>
+
+          <input
+            id="location"
+            type="text"
+            placeholder="Enter location"
+            name="location"
+            required
+            value="<%= listing.location%>"
+            class="w-full px-4 py-3 border border-[#DDDDDD] rounded-xl text-sm outline-none transition focus:border-[#FF385C] focus:ring-2 focus:ring-[#FF385C]/10"
+          />
+          <span class="error-message">Please enter a valid Location.</span>
+          <span class="success-message">Looks good!</span>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div
+        class="pt-4 border-t border-[#EBEBEB] flex flex-col-reverse sm:flex-row sm:justify-end gap-3"
+      >
+        <a
+          href="/listings"
+          class="px-6 py-3 rounded-xl border border-[#DDDDDD] text-sm font-semibold text-[#222222] text-center hover:bg-gray-50 transition"
+        >
+          Cancel
+        </a>
+
+        <button
+          type="submit"
+          class="px-7 py-3 rounded-xl bg-[#FF385C] text-white text-sm font-semibold hover:bg-[#E31C5F] transition shadow-sm"
+        >
+          Save Changes
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="/Javascript/script.js"></script>
+</body>
+
