@@ -1,15 +1,14 @@
 const mongoose = require("mongoose")
-const { type } = require("node:os")
 
 const listingSchema = new mongoose.Schema({
     title: {
         type: String,
-        requuired: true,
+        required: true,
         trim:true
     },
     description: {
         type: String,
-        requuired: true,
+        required: true,
         trim:true
     },
     image: {
@@ -19,17 +18,30 @@ const listingSchema = new mongoose.Schema({
     },
     price: {
         type: Number,
-        requuired:true
+        required:true
     },
-    location: {
+    location: { 
         type: String,
-        requuired:true
+        required:true
     },
     country: {
         type: String,
-        requuired:true
-    }
+        required:true
+    },
+    reviews: [
+        {
+            type: mongoose.Schema.Types.ObjectId, 
+            ref:"review"
+        }
+    ]
 }, { timestamps: true })
+
+listingSchema.post("findOneAndDelete", async (listing) => {
+   await mongoose.model("review").deleteMany({
+        _id:{$in:listing.reviews}
+    })
+    
+})
 
 const  listingModel = mongoose.model("listing", listingSchema)
 module.exports = listingModel

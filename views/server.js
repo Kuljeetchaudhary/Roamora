@@ -8,8 +8,10 @@ const ejsMate = require("ejs-mate")
 const ApiError = require("./utills/ApiErrors.utills.js")
 const ExpressError = require("./utills/ExpressError.utills.js")
 const validateListing = require("./utills/validateListing.js")
+const reviewModel = require("./Models/review.model.js")
+const validateReview = require("./utills/validatereview.utills.js")
 
-console.log(process.env.MONGODB_CONNECTION_URL)
+
 //configures
 const app = express()
 const PORT = process.env.PORT || 3000;
@@ -86,7 +88,7 @@ app.get("/listings/:id", ApiError(async (req, res) => {
         return res.status(404).render("listing/404.ejs");
     }
 
-    const particularList = await listingModel.findById(id);
+    const particularList = await listingModel.findById(id).populate("reviews")
 
     // 2. Check whether listing exists
     if (!particularList) {
@@ -135,7 +137,7 @@ app.get("/listings/edit/:id", ApiError(async (req, res) => {
  * POST -->/lisings/edit/save/:id
  */
 
-app.post("/listings/edit/save/:id", ApiError(async (req, res) => {
+app.post("/listings/edit/save/:id", validateListing, ApiError(async (req, res) => {
     const id = req.params.id;
     const {
         title,
@@ -171,6 +173,43 @@ app.delete("/listings/delete/:id", ApiError(async (req, res) => {
     res.redirect("/listings")
 })
 )
+
+/**
+ * psot route to add review
+ * /listings/review/id
+ */
+app.post("/listings/review/:id", validateReview, ApiError(async (req, res) => {
+    const id = req.params.id;
+    const { rating, comment } = req.body;
+
+    const review = await reviewModel.create({
+        rating:parseInt(rating),
+        comment
+    })
+    const listing = await listingModel.findById(id)
+
+    if (!listing) {
+        throw new ExpressError(500,"Lisiting not found")
+    }
+    listing.reviews.push(review._id) 
+
+    await listing.save()
+   res.redirect(`/listings/${id}`)
+})
+)
+ 
+
+
+/**
+ * delete review based on id
+ * /listing/:id/review/delete/:id
+ */
+
+app.delete("/listings/:id/reviews/:reviewId", ApiError(async (req, res) => {
+    const { id, reviewId } = req.params;
+    await reviewModel.findByIdAndDelete(reviewId)
+    res.redirect(`/listings/${id}`)
+   }))
 
 app.all("/{*splat}", (req, res) => {
     res.status(404).render("listing/404.ejs");
