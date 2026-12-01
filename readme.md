@@ -80,4 +80,97 @@ Roamora/
 └── package-lock.json
 ```
 
-## ⚙️ Installation &
+## ⚙️ Installation & Setup
+
+Follow these steps to run Roamora locally.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Kuljeetchaudhary/Roamora.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd Roamora
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure MongoDB
+
+Make sure MongoDB is installed and running locally.
+
+The current development database connection is:
+
+```javascript
+mongodb://127.0.0.1:27017/juzy
+```
+
+### 5. Start the development server
+
+```bash
+npx nodemon views/server.js
+```
+
+### 6. Open in your browser
+
+```text
+http://localhost:8080
+```
+
+## 🔗 Application Routes
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Redirect to listings |
+| GET | `/contact` | Display contact page |
+| GET | `/listings` | Display all listings |
+| GET | `/listings/new` | Display listing creation form |
+| POST | `/listings/create` | Create a new listing |
+| GET | `/listings/:id` | Display a particular listing |
+| GET | `/listings/edit/:id` | Display listing edit form |
+| POST | `/listings/edit/save/:id` | Save updated listing |
+| DELETE | `/listings/delete/:id` | Delete a listing |
+
+## 🧠 Key Concepts Practiced
+
+While developing Roamora, I worked with:
+
+- Express.js routing and middleware.
+- RESTful API design and CRUD operations.
+- MongoDB database connectivity.
+- Mongoose schemas, models, and queries.
+- EJS templates and reusable layouts.
+- Dynamic data rendering.
+- Asynchronous JavaScript and Promises.
+- Custom error-handling middleware.
+- Express 5 wildcard routing.
+- Git and GitHub version control.
+
+## 🚀 Future Improvements
+
+- User authentication and authorization.
+- Property image uploads.
+- Search and filtering functionality.
+- Reviews and ratings.
+- Booking management.
+- Deployment to a production server.
+
+## 👨‍💻 Developer
+
+**Kuljeet Chaudhary**
+
+- GitHub: [@Kuljeetchaudhary](https://github.com/Kuljeetchaudhary)
+- LinkedIn: [Kuljeet Chaudhary](https://www.linkedin.com/in/kuljeet-a0ba7929b/)
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
+
+**Roamora – Discover your next destination.**
