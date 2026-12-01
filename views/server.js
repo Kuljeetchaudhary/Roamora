@@ -7,7 +7,7 @@ const methodiOverride = require("method-override")
 const ejsMate = require("ejs-mate")
 const ApiError = require("./utills/ApiErrors.utills.js")
 const ExpressError = require("./utills/ExpressError.utills.js")
-
+const validateListing = require("./utills/validateListing.js")
 
 console.log(process.env.MONGODB_CONNECTION_URL)
 //configures
@@ -101,7 +101,7 @@ app.get("/listings/:id", ApiError(async (req, res) => {
  * create listing route
  * POST -->  /listings/create
  */
-app.post("/listings/create", ApiError(async (req, res, next) => {
+app.post("/listings/create", validateListing , ApiError(async (req, res, next) => {
 
     const { title, description, price, image, location, country } = req.body;
     const newList = await listingModel.create({
@@ -178,16 +178,17 @@ app.all("/{*splat}", (req, res) => {
 
 
 app.use((err, req, res, next) => {
-    console.error(err);
+    console.error(err)
 
     if (res.headersSent) {
         return next(err);
     }
 
-    const status = err.status || 500;
-    const message = err.message || "Internal Server Error";
-
-    res.status(status).send(message);
+    const statusCode = err.statusCode || err.status || 500;
+    res.status(statusCode).render("listing/error.ejs", {
+        statusCode,
+        message:err.message || "something went wrong"
+    })
 });
 
 app.listen(PORT, () => {
