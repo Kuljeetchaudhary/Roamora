@@ -44,8 +44,11 @@ Router.get("/:id", ApiError(async (req, res) => {
 
     // 2. Check whether listing exists
     if (!particularList) {
-        return res.status(404).render("listing/404.ejs");
+        req.flash("error", "listing you want to looking for does not  exists")
+
+        return res.status(404).redirect("/listings");
     }
+
 
     res.render("listing/show.ejs", { particularList });
 
@@ -67,6 +70,7 @@ Router.post("/create", validateListing, ApiError(async (req, res, next) => {
         location,
         country
     })
+    req.flash("success","New listing added successfully")
     res.redirect("/listings")
 })
 )
@@ -110,6 +114,7 @@ Router.post("/edit/save/:id", validateListing, ApiError(async (req, res) => {
         editedListing.image = req.body.listing.image.trim();
     }
     await editedListing.save();
+    req.flash("success", " listing edited successfully")
     res.redirect(`/listings/${id}`);
 })
 )
@@ -122,6 +127,8 @@ Router.post("/edit/save/:id", validateListing, ApiError(async (req, res) => {
 Router.delete("/delete/:id", ApiError(async (req, res) => {
     const id = req.params.id
     await listingModel.findByIdAndDelete(id)
+    req.flash("success", " listing deleted successfully")
+
     res.redirect("/listings")
 })
 )

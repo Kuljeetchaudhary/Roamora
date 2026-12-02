@@ -39,3 +39,22 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+
+// Flash message close and auto-dismiss
+const flashMessages = document.querySelectorAll(".flash-message");
+
+flashMessages.forEach(message => {
+
+    // Close using cross button
+    const closeButton = message.querySelector(".close-flash");
+
+    closeButton.addEventListener("click", () => {
+        message.remove();
+    });
+
+    // Automatically remove after 4 seconds
+    setTimeout(() => {
+        message.remove();
+    }, 3000);
+
+});
