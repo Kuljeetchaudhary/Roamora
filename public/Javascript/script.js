@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Select all forms requiring validation
-    const forms = document.querySelectorAll("#needs-validation");
+    const forms = document.querySelectorAll(".needs-validation");
 
     forms.forEach(form => {
 

@@ -1,5 +1,5 @@
-const { reviewSchema } = require("./reviewSchemavalidate.utills.js");
-const ExpressError = require("./ExpressError.utills.js");
+const { reviewSchema } = require("../utills/reviewSchemavalidate.utills.js");
+const ExpressError = require("../utills/ExpressError.utills.js");
 
 const validateReview = (req, res, next) => {
     const { error } = reviewSchema.validate(req.body);

@@ -1,5 +1,5 @@
-const listingSchema = require("./schemaValidation.utils.js");
-const ExpressError = require("./ExpressError.utills.js")
+const listingSchema = require("../utills/schemaValidation.utils.js");
+const ExpressError = require("../utills/ExpressError.utills.js")
 
 const validateListing = (req, res, next) => {
     const { error } = listingSchema.validate(req.body);

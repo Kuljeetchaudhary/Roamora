@@ -147,9 +147,9 @@
         
           <form
           method="POST"
-          action="/listings/review/<%= particularList.id%>"
+          action="/listings/review/<%= particularList._id%>"
          novalidate
-         id="needs-validation"
+         class="needs-validation"
           >
 
             <!-- Rating -->
@@ -237,7 +237,7 @@
                     <%= review.comment %>
                 </p>
   <form
-    action="/listings/<%= particularList._id %>/reviews/<%= review._id %>?_method=DELETE"
+    action="/listings/review/<%= particularList._id %>/delete/<%= review._id %>?_method=DELETE"
     method="POST"
 >
     <button class="text-red-500 hover:text-red-700 font-semibold">
