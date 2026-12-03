@@ -5,6 +5,9 @@ const methodiOverride = require("method-override")
 const ejsMate = require("ejs-mate")
 const session = require("express-session")
 const flash = require("connect-flash")
+const userModel = require("./Models/user.model.js")
+const passport = require("passport")
+const LocalStrategy = require("passport-local")
 
 const ApiError = require("./utills/ApiErrors.utills.js")
 const DBConnect = require("./index.js")
@@ -12,6 +15,7 @@ const DBConnect = require("./index.js")
 
 const listingRouter = require("./Routes/listing.routes.js")
 const reviewRouter = require("./Routes/review.routes.js")
+const userRouter = require("./Routes/user.routes.js")
 
 
 const app = express()
@@ -21,10 +25,10 @@ const PORT = process.env.PORT || 3000;
 const options = {
     secure: true,
     httpOnly: true,
-    secret:process.env.SESSION_SECRET_KEY,
+    secret: process.env.SESSION_SECRET_KEY,
     resave: false,
-    saveUninitialized:true
-    
+    saveUninitialized: true
+
 }
 
 //middlewares
@@ -32,12 +36,20 @@ app.use(express.urlencoded({ extended: true }))
 app.use(express.json())
 app.use(methodiOverride("_method"))
 app.use(express.static(path.join(__dirname, "../public")))
-app.use(session(options))
-app.use(flash())
 
 app.set("view engine", "ejs")
 app.set("views", __dirname)
 app.engine("ejs", ejsMate)
+
+app.use(session(options))
+app.use(flash())
+
+app.use(passport.initialize())
+app.use(passport.session())
+passport.use(new LocalStrategy(userModel.authenticate()))
+passport.serializeUser(userModel.serializeUser())
+passport.deserializeUser(userModel.deserializeUser())
+
 
 app.use((req, res, next) => {
     res.locals.success = req.flash("success")
@@ -47,6 +59,7 @@ app.use((req, res, next) => {
 
 app.use("/listings", listingRouter)
 app.use("/listings/review/:id", reviewRouter)
+app.use("/", userRouter)
 
 DBConnect()
     .then(() => {
@@ -69,6 +82,9 @@ app.get("/", ApiError((req, res) => {
 app.get("/contact", ApiError((req, res) => {
     res.render("listing/contact.ejs");
 }));
+
+
+
 
 
 app.all("/{*splat}", (req, res) => {

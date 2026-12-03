@@ -1,86 +1,123 @@
 
-    <!-- ================= NAVBAR ================= -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100">
+<!-- ================= NAVBAR ================= -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100">
 
-        <nav class="max-w-[1440px] mx-auto px-6 lg:px-12 h-[76px] flex items-center justify-between">
+  <nav class="max-w-[1440px] mx-auto px-6 lg:px-12 h-[76px] flex items-center justify-between">
 
-            <!-- Brand Logo: Click to Home -->
-            <a href="/"
-               class="flex items-center gap-2.5 group">
+    <!-- Brand Logo -->
+    <a href="/" class="flex items-center gap-2.5 group">
+      <svg viewBox="0 0 48 48"
+        class="w-10 h-10 transition-transform duration-300 group-hover:scale-110"
+        fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="48" height="48" rx="15" fill="#FFF0F2" />
+        <path d="M10 24L24 12L38 24V36H10V24Z" fill="#FF385C" />
+        <path d="M19 36V26H29V36" fill="#FFFFFF" />
+        <circle cx="34" cy="13" r="5" fill="#FBBF24" />
+        <path d="M13 21L24 12L35 21" stroke="#BE123C"
+          stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
 
-                <!-- Colorful Logo Icon -->
-                <svg viewBox="0 0 48 48" class="w-10 h-10 transition-transform duration-300 group-hover:scale-110" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="48" height="48" rx="15" fill="#FFF0F2"/>
-                    <path d="M10 24L24 12L38 24V36H10V24Z" fill="#FF385C"/>
-                    <path d="M19 36V26H29V36" fill="#FFFFFF"/>
-                    <circle cx="34" cy="13" r="5" fill="#FBBF24"/>
-                    <path d="M13 21L24 12L35 21" stroke="#BE123C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+      <span class="text-[25px] font-extrabold tracking-tight text-[#222222]">
+        Roam<span class="text-[#FF385C]">ora</span>
+      </span>
+    </a>
 
-                <span class="text-[25px] font-extrabold tracking-tight text-[#222222]">
-                    Roam<span class="text-[#FF385C]">ora</span>
-                </span>
+    <!-- Desktop Navigation -->
+    <div class="hidden sm:flex items-center gap-8">
 
-            </a>
+      <a href="/" class="flex items-center gap-2 text-sm font-semibold text-gray-700 hover:text-[#FF385C] transition-colors">
+        <svg class="w-4 h-4 text-[#F59E0B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V10Z"/>
+        </svg>
+        Home
+      </a>
 
+      <a href="/listings" class="flex items-center gap-2 text-sm font-semibold text-gray-700 hover:text-[#FF385C] transition-colors">
+        <svg class="w-4 h-4 text-[#0D9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        All Listings
+      </a>
 
-            <!-- Navigation Links -->
-            <div class="hidden sm:flex items-center gap-8">
+      <a href="/contact" class="flex items-center gap-2 text-sm font-semibold text-gray-700 hover:text-[#FF385C] transition-colors">
+        <svg class="w-4 h-4 text-[#8B5CF6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <path d="m3 7 9 6 9-6"/>
+        </svg>
+        Contact
+      </a>
 
-                <a href="/"
-                   class="flex items-center gap-2 text-sm font-semibold text-gray-700 hover:text-[#FF385C] transition-colors">
-                    <svg class="w-4 h-4 text-[#F59E0B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V10Z"/>
-                    </svg>
-                    Home
-                </a>
+      <a href="/signup" class="flex items-center gap-2 text-sm font-semibold text-gray-700 hover:text-[#FF385C] transition-colors">
+        <svg class="w-4 h-4 text-[#8B5CF6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="10" cy="7" r="4"/>
+          <line x1="19" y1="8" x2="19" y2="14"/>
+          <line x1="22" y1="11" x2="16" y2="11"/>
+        </svg>
+        Sign Up
+      </a>
 
-                <a href="/listings"
-                   class="flex items-center gap-2 text-sm font-semibold text-gray-700 hover:text-[#FF385C] transition-colors">
-                    <svg class="w-4 h-4 text-[#0D9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="3" width="7" height="7" rx="1"/>
-                        <rect x="14" y="3" width="7" height="7" rx="1"/>
-                        <rect x="3" y="14" width="7" height="7" rx="1"/>
-                        <rect x="14" y="14" width="7" height="7" rx="1"/>
-                    </svg>
-                    All Listings
-                </a>
+    </div>
 
-                <a href="/contact"
-                   class="flex items-center gap-2 text-sm font-semibold text-gray-700 hover:text-[#FF385C] transition-colors">
-                    <svg class="w-4 h-4 text-[#8B5CF6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="5" width="18" height="14" rx="2"/>
-                        <path d="m3 7 9 6 9-6"/>
-                    </svg>
-                    Contact
-                </a>
+    <!-- Mobile Hamburger Button -->
+    <button
+      id="menuToggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mobileMenu"
+      class="sm:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition">
 
-            </div>
+      <!-- Hamburger Icon -->
+      <svg id="menuIcon" class="w-7 h-7" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
 
+      <!-- Close Icon -->
+      <svg id="closeIcon" class="w-7 h-7 hidden" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
 
-            <!-- Mobile Navigation -->
-            <div class="flex sm:hidden items-center gap-4">
+    </button>
 
-                <a href="/listings" title="All Listings"
-                   class="text-[#0D9488] hover:text-[#FF385C] transition">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="3" width="7" height="7" rx="1"/>
-                        <rect x="14" y="3" width="7" height="7" rx="1"/>
-                        <rect x="3" y="14" width="7" height="7" rx="1"/>
-                        <rect x="14" y="14" width="7" height="7" rx="1"/>
-                    </svg>
-                </a>
+  </nav>
 
-                <a href="/contact" title="Contact"
-                   class="text-[#8B5CF6] hover:text-[#FF385C] transition">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="5" width="18" height="14" rx="2"/>
-                        <path d="m3 7 9 6 9-6"/>
-                    </svg>
-                </a>
+  <!-- Mobile Dropdown Menu -->
+  <div id="mobileMenu" class="hidden sm:hidden bg-white border-t border-gray-100 shadow-lg">
 
-            </div>
+    <div class="px-6 py-4 flex flex-col gap-2">
 
-        </nav>
+      <a href="/" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 font-semibold hover:bg-rose-50 hover:text-[#FF385C] transition">
+        <span class="text-[#F59E0B]">⌂</span>
+        Home
+      </a>
 
-    </header>
+      <a href="/listings" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 font-semibold hover:bg-rose-50 hover:text-[#FF385C] transition">
+        <span class="text-[#0D9488]">▦</span>
+        All Listings
+      </a>
+
+      <a href="/contact" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 font-semibold hover:bg-rose-50 hover:text-[#FF385C] transition">
+        <span class="text-[#8B5CF6]">✉</span>
+        Contact
+      </a>
+
+      <a href="/signup" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 font-semibold hover:bg-rose-50 hover:text-[#FF385C] transition">
+        <span class="text-[#8B5CF6]">＋</span>
+        Sign Up
+      </a>
+
+    </div>
+  </div>
+
+</header>

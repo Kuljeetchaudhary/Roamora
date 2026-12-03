@@ -58,3 +58,28 @@ flashMessages.forEach(message => {
     }, 3000);
 
 });
+
+
+const menuToggle = document.getElementById("menuToggle");
+const mobileMenu = document.getElementById("mobileMenu");
+const menuIcon = document.getElementById("menuIcon");
+const closeIcon = document.getElementById("closeIcon");
+
+if (menuToggle) {
+    menuToggle.addEventListener("click", () => {
+
+        const isOpen = !mobileMenu.classList.contains("hidden");
+
+        mobileMenu.classList.toggle("hidden");
+
+        menuIcon.classList.toggle("hidden");
+        closeIcon.classList.toggle("hidden");
+
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Open navigation menu" : "Close navigation menu"
+        );
+    });
+}
+
