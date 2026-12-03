@@ -14,6 +14,10 @@ const reviewSchema = new mongoose.Schema({
         type: Date,
         default: Date.now()
     },
+    owner: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref:"user"
+    }
 
 }, { timestamps: true })
 

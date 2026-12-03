@@ -234,28 +234,36 @@
 
         <% for (let review of particularList.reviews) { %>
             <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition duration-300">
-
                 <!-- Rating -->
                 <div class="flex items-center gap-2 mb-3">
                     <span class="text-yellow-500 text-lg">★</span>
                     <span class="font-semibold text-gray-800">
                         <%= review.rating %>/5
                     </span>
-                    <span class="flex justify-end w-full"><%= particularList.owner.username %></span>
+                    <span class="flex justify-end w-full">@<%= review.owner.username %></span>
                 </div>
 
                 <!-- Comment -->
                 <p class="text-gray-600 leading-relaxed break-words">
                     <%= review.comment %>
                 </p>
-  <form
-    action="/listings/review/<%= particularList._id %>/delete/<%= review._id %>?_method=DELETE"
-    method="POST"
->
-    <button class="text-red-500 hover:text-red-700 font-semibold">
-        Delete Review
-    </button>
-</form>
+
+                 <% if (
+    user &&
+    review.owner &&
+    review.owner._id.toString() === user._id.toString()
+) { %>
+
+    <form
+        action="/listings/review/<%= particularList._id %>/delete/<%= review._id %>?_method=DELETE"
+        method="POST"
+    >
+        <button class="text-red-500 hover:text-red-700 font-semibold">
+            Delete Review
+        </button>
+    </form>
+
+<% } %>
             </div>
            
 

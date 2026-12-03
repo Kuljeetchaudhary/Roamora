@@ -5,7 +5,7 @@ const mongoose = require("mongoose")
 const ApiError = require("../utills/ApiErrors.utills.js")
 const validateListing = require("../Middlewares/validateListing.middleware.js")
 const listingModel = require("../Models/listing.model.js");
-const {isLoggedIn}  = require("../Middlewares/auth.middleware.js")
+const { isLoggedIn, isOwner }  = require("../Middlewares/auth.middleware.js")
 
 /**
  * lisiting home page
@@ -41,7 +41,7 @@ Router.get("/:id", ApiError(async (req, res) => {
         return res.status(404).render("listing/404.ejs");
     }
 
-    const particularList = await listingModel.findById(id).populate("reviews").populate("owner")
+    const particularList = await listingModel.findById(id).populate("owner").populate({path:"reviews",populate:{path:"owner"}})
 
     // 2. Check whether listing exists
     if (!particularList) {
@@ -82,10 +82,9 @@ Router.post("/create", isLoggedIn,validateListing, ApiError(async (req, res, nex
  * GET -->  /lisitngs/edit/id
  */
 
-Router.get("/edit/:id", isLoggedIn, ApiError(async (req, res) => {
+Router.get("/edit/:id", isLoggedIn, isOwner, ApiError(async (req, res) => {
     const listing = await listingModel.findById(req.params.id)
     res.render("listing/edit.ejs", { listing })
-
 })
 )
 
@@ -94,8 +93,9 @@ Router.get("/edit/:id", isLoggedIn, ApiError(async (req, res) => {
  * POST -->/lisings/edit/save/:id
  */
 
-Router.post("/edit/save/:id", isLoggedIn, validateListing, ApiError(async (req, res) => {
+Router.post("/edit/save/:id", isLoggedIn, isOwner, validateListing, ApiError(async (req, res) => {
     const id = req.params.id;
+    
     const {
         title,
         description,
@@ -104,12 +104,9 @@ Router.post("/edit/save/:id", isLoggedIn, validateListing, ApiError(async (req, 
         country
     } = req.body;
     // Find the existing listing
-    const editedListing = await listingModel.findById(id);
-    editedListing.title = title;
-    editedListing.description = description;
-    editedListing.price = price;
-    editedListing.location = location;
-    editedListing.country = country;
+    const editedListing = await listingModel.findByIdAndUpdate(id, {
+        title,description,price,location,country
+    })
     // Update image only when a new image URL is provided
     if (req.body.listing?.image?.trim()) {
         editedListing.image = req.body.listing.image.trim();
@@ -125,7 +122,7 @@ Router.post("/edit/save/:id", isLoggedIn, validateListing, ApiError(async (req, 
  * Delete listing
  * DELETE /listigs/delete/id
  */
-Router.delete("/delete/:id", isLoggedIn, ApiError(async (req, res) => {
+Router.delete("/delete/:id", isLoggedIn, isOwner, ApiError(async (req, res) => {
     const id = req.params.id
     await listingModel.findByIdAndDelete(id)
     req.flash("success", " listing deleted successfully")
