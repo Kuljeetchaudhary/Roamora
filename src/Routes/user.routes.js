@@ -28,7 +28,7 @@ Router.get("/login", async (req, res) => {
 })
 
 Router.post("/login", passport.authenticate("local", {
-    failuredirect: "/signup",
+    failureRedirect: "/login",
     failureFlash: true
 }), ApiError(async (req, res) => {
     req.flash("success", "Welcome Back !")
