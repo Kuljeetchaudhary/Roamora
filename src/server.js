@@ -24,12 +24,18 @@ const PORT = process.env.PORT || 3000;
 
 const options = {
     secure: true,
-    httpOnly: true,
     secret: process.env.SESSION_SECRET_KEY,
     resave: false,
-    saveUninitialized: true
+    saveUninitialized: true,
+    cookie: {
+        httpOnly: true,
+        maxAge: 7 * 24 * 60 * 60 * 1000
 
+    }
 }
+app.use(session(options))
+app.use(flash())
+
 
 //middlewares
 app.use(express.urlencoded({ extended: true }))
@@ -41,8 +47,6 @@ app.set("view engine", "ejs")
 app.set("views", __dirname)
 app.engine("ejs", ejsMate)
 
-app.use(session(options))
-app.use(flash())
 
 app.use(passport.initialize())
 app.use(passport.session())
@@ -54,6 +58,8 @@ passport.deserializeUser(userModel.deserializeUser())
 app.use((req, res, next) => {
     res.locals.success = req.flash("success")
     res.locals.error = req.flash("error")
+    res.locals.user = req.user;
+
     next()
 })
 

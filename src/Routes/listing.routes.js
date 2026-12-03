@@ -4,7 +4,8 @@ const mongoose = require("mongoose")
 
 const ApiError = require("../utills/ApiErrors.utills.js")
 const validateListing = require("../Middlewares/validateListing.middleware.js")
-const listingModel = require("../Models/listing.model.js")
+const listingModel = require("../Models/listing.model.js");
+const {isLoggedIn}  = require("../Middlewares/auth.middleware.js")
 
 /**
  * lisiting home page
@@ -21,7 +22,7 @@ Router.get("/", ApiError(async (req, res) => {
  * new listing add route
  * GET --> /listings/mew
  */
-Router.get("/new", ApiError((req, res) => {
+Router.get("/new",isLoggedIn,ApiError((req, res) => {
     res.render("listing/new.ejs")
 })
 )
@@ -58,7 +59,7 @@ Router.get("/:id", ApiError(async (req, res) => {
  * create listing route
  * POST -->  /listings/create
  */
-Router.post("/create", validateListing, ApiError(async (req, res, next) => {
+Router.post("/create", isLoggedIn,validateListing, ApiError(async (req, res, next) => {
 
     const { title, description, price, image, location, country } = req.body;
     const newList = await listingModel.create({
@@ -81,7 +82,7 @@ Router.post("/create", validateListing, ApiError(async (req, res, next) => {
  * GET -->  /lisitngs/edit/id
  */
 
-Router.get("/edit/:id", ApiError(async (req, res) => {
+Router.get("/edit/:id", isLoggedIn, ApiError(async (req, res) => {
     const listing = await listingModel.findById(req.params.id)
     res.render("listing/edit.ejs", { listing })
 
@@ -93,7 +94,7 @@ Router.get("/edit/:id", ApiError(async (req, res) => {
  * POST -->/lisings/edit/save/:id
  */
 
-Router.post("/edit/save/:id", validateListing, ApiError(async (req, res) => {
+Router.post("/edit/save/:id", isLoggedIn, validateListing, ApiError(async (req, res) => {
     const id = req.params.id;
     const {
         title,
@@ -124,7 +125,7 @@ Router.post("/edit/save/:id", validateListing, ApiError(async (req, res) => {
  * Delete listing
  * DELETE /listigs/delete/id
  */
-Router.delete("/delete/:id", ApiError(async (req, res) => {
+Router.delete("/delete/:id", isLoggedIn, ApiError(async (req, res) => {
     const id = req.params.id
     await listingModel.findByIdAndDelete(id)
     req.flash("success", " listing deleted successfully")
