@@ -3,14 +3,14 @@ const userModel = require("../Models/user.model")
 const Router = express.Router()
 const ApiError = require("../utills/ApiErrors.utills.js")
 const passport = require("passport")
-const {getAcutalPath  } = require("../Middlewares/auth.middleware.js")
+const { getAcutalPath } = require("../Middlewares/auth.middleware.js")
 
 Router.get("/signup", (req, res) => {
     res.render("listing/signup.ejs")
 })
 
 
-Router.post("/signup", async (req, res,next) => {
+Router.post("/signup", async (req, res, next) => {
     try {
         const { email, username, password } = req.body
         const newUser = new userModel({ email, username })
@@ -21,11 +21,12 @@ Router.post("/signup", async (req, res,next) => {
                 if (err) { return next(err) }
                 return res.redirect("/listings")
             })
-        }catch(err){ next(err) } 
+
+        } catch (err) { next(err) }
     } catch (error) {
         req.flash("error", error.message)
         res.redirect("/signup")
-   }
+    }
 })
 
 Router.get("/login", async (req, res) => {

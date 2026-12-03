@@ -41,7 +41,7 @@ Router.get("/:id", ApiError(async (req, res) => {
         return res.status(404).render("listing/404.ejs");
     }
 
-    const particularList = await listingModel.findById(id).populate("reviews")
+    const particularList = await listingModel.findById(id).populate("reviews").populate("owner")
 
     // 2. Check whether listing exists
     if (!particularList) {
@@ -49,8 +49,6 @@ Router.get("/:id", ApiError(async (req, res) => {
 
         return res.status(404).redirect("/listings");
     }
-
-
     res.render("listing/show.ejs", { particularList });
 
 }));
@@ -71,6 +69,8 @@ Router.post("/create", isLoggedIn,validateListing, ApiError(async (req, res, nex
         location,
         country
     })
+    newList.owner = req.user._id;
+    await newList.save()
     req.flash("success","New listing added successfully")
     res.redirect("/listings")
 })

@@ -410,4 +410,11 @@ const sampleListings = [
     }
 ];
 
-module.exports =  {data:sampleListings};
+ const newUpdatedListings = sampleListings.map((list) => ({
+    ...list,
+    owner: "6b11445fc04a17f5b1e862bd"
+})
+)
+
+
+module.exports = { data: newUpdatedListings };
