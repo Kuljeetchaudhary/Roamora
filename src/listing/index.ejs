@@ -48,10 +48,10 @@
                         <!-- Image -->
                         <div class="relative w-full h-36 overflow-hidden rounded-xl bg-[#EBEBEB]">
 
-                            <% if(listing.image){ %>
+                            <% if(listing.image.url){ %>
 
                                 <img
-                                    src="<%= listing.image %>"
+                                    src="<%= listing.image.url %>"
                                     alt="<%= listing.title %>"
                                     class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                                 >

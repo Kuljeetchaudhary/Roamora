@@ -12,9 +12,14 @@ const listingSchema = new mongoose.Schema({
         trim:true
     },
     image: {
-        type: String,
-        default:"https://i.pinimg.com/736x/21/b5/4d/21b54d06a999cb59f58602f8a32cf4dc.jpg",
-        set: ((v) => v === "" ?"https://i.pinimg.com/736x/21/b5/4d/21b54d06a999cb59f58602f8a32cf4dc.jpg":v)
+        url: {
+            type: String,
+            required: true
+        },
+        filename: {
+            type: String,
+            required: true
+        }
     },
     price: {
         type: Number,

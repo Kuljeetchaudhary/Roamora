@@ -4,417 +4,586 @@ const sampleListings = [
         title: "Cozy Mountain Cabin",
         description: "A peaceful wooden cabin surrounded by pine trees, perfect for a quiet getaway.",
         price: 4200,
-        image: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=80",
+        image: {
+            url: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/cozy-mountain-cabin"
+        },
         location: "Manali",
         country: "India"
     },
     {
-        title: "Modern Beachfront Villa",
-        description: "A bright villa with open living spaces and beautiful ocean views.",
-        price: 12500,
-        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+        title: "Luxury Beach Villa",
+        description: "A beautiful beachfront villa with ocean views and a private swimming pool.",
+        price: 8500,
+        image: {
+            url: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/luxury-beach-villa"
+        },
         location: "Goa",
         country: "India"
     },
     {
-        title: "Minimalist City Apartment",
-        description: "A clean, modern apartment close to cafes, shops, and public transport.",
-        price: 5600,
-        image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
-        location: "Bengaluru",
+        title: "Royal Jaipur Haveli",
+        description: "Experience traditional Rajasthani architecture in this elegant heritage stay.",
+        price: 5500,
+        image: {
+            url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/royal-jaipur-haveli"
+        },
+        location: "Jaipur",
         country: "India"
     },
     {
-        title: "Lakeview Cottage",
-        description: "A charming cottage with a relaxing view of the lake and nearby hills.",
-        price: 6800,
-        image: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=80",
+        title: "Lake View Cottage",
+        description: "A charming cottage overlooking a beautiful lake and green mountains.",
+        price: 3800,
+        image: {
+            url: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/lake-view-cottage"
+        },
         location: "Nainital",
         country: "India"
     },
     {
-        title: "Luxury Penthouse Stay",
-        description: "A spacious penthouse with elegant interiors and a private terrace.",
-        price: 15800,
-        image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
-        location: "Mumbai",
-        country: "India"
-    },
-    {
-        title: "Rustic Farmhouse Retreat",
-        description: "A quiet farmhouse with a garden and plenty of space to unwind.",
-        price: 7200,
-        image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80",
-        location: "Jaipur",
-        country: "India"
-    },
-    {
-        title: "Heritage Haveli Room",
-        description: "A traditional-style stay with detailed architecture and warm decor.",
-        price: 4900,
-        image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
-        location: "Udaipur",
-        country: "India"
-    },
-    {
-        title: "Forest Edge Wooden Home",
-        description: "A peaceful wooden home near walking trails and scenic forest views.",
-        price: 6100,
-        image: "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=80",
-        location: "Shimla",
-        country: "India"
-    },
-    {
-        title: "Sunny Studio Apartment",
-        description: "A compact studio with a comfortable bed and a well-equipped kitchenette.",
+        title: "Modern City Apartment",
+        description: "A stylish apartment in the heart of the city with modern amenities.",
         price: 3200,
-        image: "https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1200&q=80",
-        location: "Pune",
-        country: "India"
-    },
-    {
-        title: "Desert View Villa",
-        description: "A spacious stay with earthy interiors and views of the desert landscape.",
-        price: 8900,
-        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-        location: "Jaisalmer",
-        country: "India"
-    },
-    {
-        title: "Riverside Guesthouse",
-        description: "A welcoming guesthouse with a calm atmosphere near the river.",
-        price: 3800,
-        image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80",
-        location: "Rishikesh",
-        country: "India"
-    },
-    {
-        title: "Contemporary Family Home",
-        description: "A comfortable family home with a large lounge and a fully equipped kitchen.",
-        price: 7600,
-        image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
-        location: "Hyderabad",
-        country: "India"
-    },
-    {
-        title: "Hilltop Glass House",
-        description: "A modern glass-fronted home with panoramic mountain scenery.",
-        price: 9800,
-        image: "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=80",
-        location: "Mussoorie",
-        country: "India"
-    },
-    {
-        title: "Old Town Courtyard Stay",
-        description: "A character-filled home with a peaceful private courtyard.",
-        price: 5300,
-        image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
-        location: "Lucknow",
-        country: "India"
-    },
-    {
-        title: "Garden View Bungalow",
-        description: "A relaxed bungalow surrounded by greenery and outdoor seating.",
-        price: 6500,
-        image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80",
-        location: "Chandigarh",
-        country: "India"
-    },
-    {
-        title: "Elegant Downtown Loft",
-        description: "An airy loft with stylish furnishings in a lively city neighborhood.",
-        price: 8400,
-        image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
+        image: {
+            url: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/modern-city-apartment"
+        },
         location: "Delhi",
         country: "India"
     },
     {
-        title: "Seaside Balcony Apartment",
-        description: "A breezy apartment with a balcony and easy access to the beach.",
-        price: 5900,
-        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-        location: "Kochi",
-        country: "India"
-    },
-    {
-        title: "Alpine Wooden Chalet",
-        description: "A warm chalet with timber details and a scenic mountain setting.",
-        price: 7900,
-        image: "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=80",
-        location: "Srinagar",
-        country: "India"
-    },
-    {
-        title: "Peaceful Countryside Cottage",
-        description: "A simple countryside cottage with open views and a cozy living area.",
+        title: "Wooden Forest Retreat",
+        description: "Escape into nature with this peaceful wooden home surrounded by forests.",
         price: 4600,
-        image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
-        location: "Coorg",
+        image: {
+            url: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/wooden-forest-retreat"
+        },
+        location: "Shimla",
         country: "India"
     },
     {
-        title: "Designer Apartment with Terrace",
-        description: "A thoughtfully designed apartment with a private outdoor terrace.",
-        price: 9100,
-        image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
-        location: "Gurugram",
+        title: "Desert Luxury Camp",
+        description: "Enjoy a unique desert stay with beautiful sunset views and cultural experiences.",
+        price: 6200,
+        image: {
+            url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/desert-luxury-camp"
+        },
+        location: "Jaisalmer",
         country: "India"
     },
     {
-        title: "Tropical Garden Villa",
-        description: "A tropical-style villa with leafy surroundings and bright interiors.",
-        price: 10500,
-        image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80",
-        location: "Alibaug",
-        country: "India"
-    },
-    {
-        title: "Compact Work-Friendly Stay",
-        description: "A quiet apartment with a dedicated desk and comfortable workspace.",
+        title: "Peaceful Riverside Stay",
+        description: "Relax beside a flowing river in this peaceful and scenic accommodation.",
         price: 3500,
-        image: "https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1200&q=80",
-        location: "Noida",
+        image: {
+            url: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/riverside-stay"
+        },
+        location: "Rishikesh",
         country: "India"
     },
     {
-        title: "Traditional Mountain Homestay",
-        description: "A welcoming homestay with traditional touches and mountain views.",
-        price: 4100,
-        image: "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=80",
-        location: "Dharamshala",
+        title: "Hilltop Luxury Resort",
+        description: "A premium hilltop resort with breathtaking mountain views and fresh air.",
+        price: 7800,
+        image: {
+            url: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/hilltop-luxury-resort"
+        },
+        location: "Mussoorie",
         country: "India"
     },
     {
-        title: "Poolside Holiday Home",
-        description: "A spacious holiday home with a relaxing poolside lounge area.",
-        price: 13200,
-        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-        location: "Lonavala",
+        title: "Traditional Kerala House",
+        description: "Stay in a traditional Kerala-style home surrounded by lush greenery.",
+        price: 4900,
+        image: {
+            url: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/traditional-kerala-house"
+        },
+        location: "Alleppey",
         country: "India"
     },
     {
-        title: "Bright Scandinavian-Style Flat",
-        description: "A light-filled flat with simple decor and comfortable furnishings.",
-        price: 5700,
-        image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
-        location: "Chennai",
-        country: "India"
-    },
-    {
-        title: "Modern Waterfront Condo",
-        description: "A polished condo with large windows and views over the waterfront.",
-        price: 11800,
-        image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
-        location: "Kochi",
-        country: "India"
-    },
-    {
-        title: "Boutique City Guest Suite",
-        description: "A private guest suite with tasteful decor in a convenient location.",
-        price: 4400,
-        image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
-        location: "Indore",
-        country: "India"
-    },
-    {
-        title: "Peaceful Orchard Cottage",
-        description: "A cozy cottage set beside fruit trees and quiet garden paths.",
+        title: "Snow Valley Retreat",
+        description: "A warm and cozy retreat with spectacular snow-covered mountain scenery.",
         price: 5200,
-        image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80",
-        location: "Kullu",
+        image: {
+            url: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/snow-valley-retreat"
+        },
+        location: "Gulmarg",
         country: "India"
     },
     {
-        title: "Luxury Hill View Residence",
-        description: "A spacious residence with refined interiors and beautiful hill views.",
-        price: 14500,
-        image: "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=80",
-        location: "Ooty",
+        title: "Goan Portuguese Villa",
+        description: "A charming villa with Portuguese-inspired interiors near beautiful beaches.",
+        price: 6800,
+        image: {
+            url: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/goan-portuguese-villa"
+        },
+        location: "Candolim",
         country: "India"
     },
     {
-        title: "Urban Family Apartment",
-        description: "A practical apartment with multiple bedrooms and a comfortable dining area.",
-        price: 6900,
-        image: "https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1200&q=80",
-        location: "Ahmedabad",
-        country: "India"
-    },
-    {
-        title: "Coastal Whitewashed Home",
-        description: "A bright whitewashed home with relaxed coastal-inspired interiors.",
-        price: 8700,
-        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-        location: "Pondicherry",
-        country: "India"
-    },
-    {
-        title: "Quiet Lakefront Retreat",
-        description: "A relaxing retreat with a deck and peaceful lake surroundings.",
-        price: 9400,
-        image: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=80",
-        location: "Bhimtal",
-        country: "India"
-    },
-    {
-        title: "Chic Business Suite",
-        description: "A modern suite suited to short city visits and work trips.",
-        price: 6300,
-        image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
-        location: "Kolkata",
-        country: "India"
-    },
-    {
-        title: "Open-Plan Luxury Home",
-        description: "A spacious open-plan home with contemporary furniture and natural light.",
-        price: 11200,
-        image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
-        location: "Surat",
-        country: "India"
-    },
-    {
-        title: "Warm Wooden Attic Stay",
-        description: "A characterful attic space with warm wood finishes and a snug lounge.",
-        price: 4800,
-        image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
-        location: "Darjeeling",
-        country: "India"
-    },
-    {
-        title: "Private Courtyard Villa",
-        description: "A private villa with a peaceful courtyard and comfortable interiors.",
-        price: 9900,
-        image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80",
-        location: "Jodhpur",
-        country: "India"
-    },
-    {
-        title: "Modern Studio Near Metro",
-        description: "A neat studio apartment with easy access to public transport.",
-        price: 3700,
-        image: "https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1200&q=80",
-        location: "Ghaziabad",
-        country: "India"
-    },
-    {
-        title: "Panoramic Mountain Apartment",
-        description: "A modern apartment with wide mountain views and a cozy lounge.",
-        price: 7100,
-        image: "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=80",
-        location: "Gangtok",
-        country: "India"
-    },
-    {
-        title: "Secluded Garden Cottage",
-        description: "A small cottage with a private garden and a calm atmosphere.",
-        price: 5500,
-        image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80",
+        title: "Luxury Treehouse",
+        description: "A unique treehouse stay surrounded by greenery and peaceful nature.",
+        price: 5700,
+        image: {
+            url: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/luxury-treehouse"
+        },
         location: "Wayanad",
         country: "India"
     },
     {
-        title: "Premium Sea View Residence",
-        description: "A premium residence with large windows facing the sea.",
-        price: 14900,
-        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-        location: "Vizag",
+        title: "Heritage Palace Stay",
+        description: "Enjoy royal hospitality in a beautiful heritage-inspired palace property.",
+        price: 9200,
+        image: {
+            url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/heritage-palace-stay"
+        },
+        location: "Udaipur",
         country: "India"
     },
     {
-        title: "Historic District Apartment",
-        description: "A comfortable apartment in a walkable historic neighborhood.",
-        price: 6200,
-        image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
-        location: "Amritsar",
+        title: "Minimalist Studio Apartment",
+        description: "A clean and comfortable studio apartment ideal for couples and solo travelers.",
+        price: 2500,
+        image: {
+            url: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/minimalist-studio"
+        },
+        location: "Bangalore",
         country: "India"
     },
     {
-        title: "Eco-Friendly Forest Lodge",
-        description: "A nature-inspired lodge with simple interiors and forest surroundings.",
-        price: 8300,
-        image: "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=80",
+        title: "Tea Garden Cottage",
+        description: "Wake up to beautiful tea gardens and misty mountain landscapes.",
+        price: 4400,
+        image: {
+            url: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/tea-garden-cottage"
+        },
         location: "Munnar",
         country: "India"
     },
     {
-        title: "Spacious Suburban Home",
-        description: "A roomy home with a full kitchen and space for a family stay.",
-        price: 7800,
-        image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
-        location: "Faridabad",
+        title: "Ocean Breeze Apartment",
+        description: "A modern seaside apartment with relaxing ocean views and comfortable interiors.",
+        price: 3900,
+        image: {
+            url: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/ocean-breeze-apartment"
+        },
+        location: "Pondicherry",
         country: "India"
     },
     {
-        title: "Charming Riverside Cottage",
-        description: "A cozy cottage near the water with a peaceful outdoor sitting area.",
-        price: 5900,
-        image: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=80",
-        location: "Haridwar",
+        title: "Mountain View Homestay",
+        description: "A welcoming homestay with panoramic views of the Himalayan mountains.",
+        price: 3000,
+        image: {
+            url: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/mountain-view-homestay"
+        },
+        location: "Dharamshala",
         country: "India"
     },
     {
-        title: "Luxury Garden Penthouse",
-        description: "A stylish penthouse with a landscaped terrace and premium furnishings.",
-        price: 16700,
-        image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
-        location: "New Delhi",
+        title: "Private Pool Villa",
+        description: "A spacious private villa with a swimming pool and beautiful outdoor spaces.",
+        price: 10500,
+        image: {
+            url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/private-pool-villa"
+        },
+        location: "Lonavala",
         country: "India"
     },
     {
-        title: "Bright Beachside Studio",
-        description: "A sunny studio with a simple layout close to the shoreline.",
-        price: 4700,
-        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-        location: "Gokarna",
+        title: "Rustic Farmhouse",
+        description: "Enjoy a relaxing countryside experience in this spacious farmhouse.",
+        price: 4100,
+        image: {
+            url: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/rustic-farmhouse"
+        },
+        location: "Pune",
         country: "India"
     },
     {
-        title: "Mountain View Family Lodge",
-        description: "A comfortable lodge with multiple rooms and scenic surroundings.",
-        price: 8600,
-        image: "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=80",
+        title: "Luxury Houseboat",
+        description: "Experience a memorable stay on a traditional houseboat with scenic water views.",
+        price: 7500,
+        image: {
+            url: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/luxury-houseboat"
+        },
+        location: "Srinagar",
+        country: "India"
+    },
+    {
+        title: "Modern Glass House",
+        description: "A contemporary glass house surrounded by beautiful natural landscapes.",
+        price: 8800,
+        image: {
+            url: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/modern-glass-house"
+        },
         location: "Kasauli",
         country: "India"
     },
     {
-        title: "Artistic Bohemian Apartment",
-        description: "A colorful apartment with curated decor and a relaxed living space.",
-        price: 6400,
-        image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
-        location: "Jaipur",
+        title: "Coastal Family Cottage",
+        description: "A spacious family-friendly cottage close to the beach and local attractions.",
+        price: 3600,
+        image: {
+            url: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/coastal-family-cottage"
+        },
+        location: "Gokarna",
         country: "India"
     },
     {
-        title: "Peaceful Tea Garden Stay",
-        description: "A quiet home surrounded by green tea gardens and rolling hills.",
+        title: "Premium Jungle Resort",
+        description: "A peaceful jungle resort offering a relaxing nature-filled experience.",
         price: 6900,
-        image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80",
+        image: {
+            url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/premium-jungle-resort"
+        },
+        location: "Coorg",
+        country: "India"
+    },
+    {
+        title: "Boutique Heritage Hotel",
+        description: "A beautifully restored heritage property with elegant traditional interiors.",
+        price: 6100,
+        image: {
+            url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/boutique-heritage-hotel"
+        },
+        location: "Jodhpur",
+        country: "India"
+    },
+    {
+        title: "Valley View Wooden Home",
+        description: "A warm wooden home overlooking a peaceful valley and green hills.",
+        price: 4300,
+        image: {
+            url: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/valley-view-wooden-home"
+        },
+        location: "Kasol",
+        country: "India"
+    },
+    {
+        title: "Urban Luxury Penthouse",
+        description: "A stylish penthouse with spacious interiors and impressive city views.",
+        price: 9500,
+        image: {
+            url: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/urban-luxury-penthouse"
+        },
+        location: "Mumbai",
+        country: "India"
+    },
+    {
+        title: "Peaceful Garden Villa",
+        description: "A beautiful villa with a private garden and peaceful outdoor seating.",
+        price: 5400,
+        image: {
+            url: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/peaceful-garden-villa"
+        },
+        location: "Ooty",
+        country: "India"
+    },
+    {
+        title: "Riverside Wooden Cottage",
+        description: "A cozy cottage beside a river, perfect for a relaxing weekend.",
+        price: 3700,
+        image: {
+            url: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/riverside-wooden-cottage"
+        },
+        location: "Tirthan Valley",
+        country: "India"
+    },
+    {
+        title: "Luxury Desert Palace",
+        description: "A grand desert-inspired property with traditional architecture and modern comfort.",
+        price: 8900,
+        image: {
+            url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/luxury-desert-palace"
+        },
+        location: "Bikaner",
+        country: "India"
+    },
+    {
+        title: "Scenic Mountain Resort",
+        description: "A scenic resort offering comfortable rooms and beautiful mountain surroundings.",
+        price: 6300,
+        image: {
+            url: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/scenic-mountain-resort"
+        },
+        location: "Auli",
+        country: "India"
+    },
+    {
+        title: "Modern Beach House",
+        description: "A modern beach house with bright interiors and relaxing coastal views.",
+        price: 7200,
+        image: {
+            url: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/modern-beach-house"
+        },
+        location: "Varkala",
+        country: "India"
+    },
+    {
+        title: "Countryside Luxury Stay",
+        description: "A spacious countryside home with beautiful views and peaceful surroundings.",
+        price: 4800,
+        image: {
+            url: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/countryside-luxury-stay"
+        },
+        location: "Nashik",
+        country: "India"
+    },
+    {
+        title: "Elegant City Residence",
+        description: "A premium city residence with modern furniture and a fully equipped kitchen.",
+        price: 3400,
+        image: {
+            url: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/elegant-city-residence"
+        },
+        location: "Hyderabad",
+        country: "India"
+    },
+    {
+        title: "Himalayan Snow Cabin",
+        description: "A charming cabin surrounded by snowy peaks and beautiful mountain scenery.",
+        price: 5900,
+        image: {
+            url: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/himalayan-snow-cabin"
+        },
+        location: "Ladakh",
+        country: "India"
+    },
+    {
+        title: "Tropical Garden Retreat",
+        description: "A tropical retreat with lush gardens and comfortable open spaces.",
+        price: 4500,
+        image: {
+            url: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/tropical-garden-retreat"
+        },
+        location: "Kochi",
+        country: "India"
+    },
+    {
+        title: "Luxury Lakefront Villa",
+        description: "A beautiful villa with stunning lake views and relaxing outdoor spaces.",
+        price: 8200,
+        image: {
+            url: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/lakefront-villa"
+        },
+        location: "Udaipur",
+        country: "India"
+    },
+    {
+        title: "Traditional Village Home",
+        description: "A peaceful village home offering a glimpse into traditional Indian living.",
+        price: 2200,
+        image: {
+            url: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/traditional-village-home"
+        },
+        location: "Almora",
+        country: "India"
+    },
+    {
+        title: "Contemporary Designer Home",
+        description: "A designer home with elegant decor, open spaces and modern comforts.",
+        price: 6500,
+        image: {
+            url: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/contemporary-designer-home"
+        },
+        location: "Gurugram",
+        country: "India"
+    },
+    {
+        title: "Private Hillside Cottage",
+        description: "A secluded hillside cottage with beautiful views and a peaceful atmosphere.",
+        price: 3900,
+        image: {
+            url: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/private-hillside-cottage"
+        },
+        location: "Chail",
+        country: "India"
+    },
+    {
+        title: "Luxury Tropical Villa",
+        description: "A spacious tropical villa with a swimming pool and beautiful garden.",
+        price: 9800,
+        image: {
+            url: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/luxury-tropical-villa"
+        },
+        location: "South Goa",
+        country: "India"
+    },
+    {
+        title: "Cozy Valley Apartment",
+        description: "A comfortable apartment with beautiful views of the surrounding valley.",
+        price: 2800,
+        image: {
+            url: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/cozy-valley-apartment"
+        },
+        location: "Dehradun",
+        country: "India"
+    },
+    {
+        title: "Forest Edge Resort",
+        description: "A relaxing resort near the forest with peaceful outdoor spaces.",
+        price: 5800,
+        image: {
+            url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/forest-edge-resort"
+        },
+        location: "Jim Corbett",
+        country: "India"
+    },
+    {
+        title: "Elegant Colonial Bungalow",
+        description: "A spacious colonial-style bungalow with vintage decor and a garden.",
+        price: 7100,
+        image: {
+            url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/colonial-bungalow"
+        },
         location: "Darjeeling",
         country: "India"
     },
     {
-        title: "Modern Villa with Courtyard",
-        description: "A contemporary villa with a private courtyard and airy common spaces.",
-        price: 12100,
-        image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
-        location: "Bhopal",
+        title: "Mountain Stream Homestay",
+        description: "A peaceful homestay beside a mountain stream with scenic views.",
+        price: 3300,
+        image: {
+            url: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/mountain-stream-homestay"
+        },
+        location: "Sikkim",
         country: "India"
     },
     {
-        title: "Cozy Weekend Hideaway",
-        description: "A comfortable hideaway for a restful weekend away from busy streets.",
-        price: 5000,
-        image: "https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1200&q=80",
-        location: "Mathura",
+        title: "Premium Urban Loft",
+        description: "A modern loft with stylish interiors and excellent city connectivity.",
+        price: 4700,
+        image: {
+            url: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/premium-urban-loft"
+        },
+        location: "Noida",
+        country: "India"
+    },
+    {
+        title: "Seaside Sunset Cottage",
+        description: "Enjoy beautiful sunsets from this cozy cottage close to the sea.",
+        price: 5100,
+        image: {
+            url: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/seaside-sunset-cottage"
+        },
+        location: "Tarkarli",
+        country: "India"
+    },
+    {
+        title: "Luxury Garden Apartment",
+        description: "A comfortable apartment with tasteful decor and a private garden.",
+        price: 3600,
+        image: {
+            url: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/luxury-garden-apartment"
+        },
+        location: "Chandigarh",
+        country: "India"
+    },
+    {
+        title: "Peaceful Orchard Stay",
+        description: "A beautiful countryside stay surrounded by fruit orchards and green hills.",
+        price: 4000,
+        image: {
+            url: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/peaceful-orchard-stay"
+        },
+        location: "Himachal Pradesh",
+        country: "India"
+    },
+    {
+        title: "Luxury Mountain Lodge",
+        description: "A premium lodge with warm interiors and breathtaking mountain scenery.",
+        price: 7600,
+        image: {
+            url: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/luxury-mountain-lodge"
+        },
+        location: "Pahalgam",
+        country: "India"
+    },
+    {
+        title: "Modern Riverside Villa",
+        description: "A stylish riverside villa with spacious rooms and relaxing views.",
+        price: 6400,
+        image: {
+            url: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/modern-riverside-villa"
+        },
+        location: "Haridwar",
+        country: "India"
+    },
+    {
+        title: "Boutique Beach Resort",
+        description: "A boutique resort with comfortable rooms and easy access to the beach.",
+        price: 7300,
+        image: {
+            url: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/boutique-beach-resort"
+        },
+        location: "Andaman",
+        country: "India"
+    },
+    {
+        title: "Scenic Countryside Villa",
+        description: "A peaceful villa surrounded by open fields and beautiful countryside views.",
+        price: 5300,
+        image: {
+            url: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
+            filename: "seed/scenic-countryside-villa"
+        },
+        location: "Mahabaleshwar",
         country: "India"
     }
 ];
 
- const newUpdatedListings = sampleListings.map((list) => ({
-    ...list,
-    owner: "6b11445fc04a17f5b1e862bd"
-})
-)
 
-
-module.exports = { data: newUpdatedListings };
+module.exports = {data:sampleListings}

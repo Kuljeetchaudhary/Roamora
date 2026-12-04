@@ -28,9 +28,9 @@
 
     <!-- Listing Image -->
     <div class="w-full h-64 sm:h-80 lg:h-[430px] rounded-2xl overflow-hidden bg-[#F7F7F7] mb-9">
-        <% if (particularList.image) { %>
+        <% if (particularList.image.url) { %>
             <img
-                src="<%= particularList.image %>"
+                src="<%= particularList.image.url %>"
                 alt="<%= particularList.title %>"
                 class="w-full h-full object-cover"
             >
@@ -47,8 +47,11 @@
 
         <!-- Left Content -->
         <div>
+            <h1>
+    Hosted By:
+    <i><%= particularList.owner?.username || "Unknown Host" %></i>
+</h1>
 
-          <h1> Hosted By: <i><%= particularList.owner.username %> </i></h1>
           <hr><br>
 
             <div class="border-b border-[#EBEBEB] pb-7">

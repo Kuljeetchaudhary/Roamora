@@ -3,12 +3,37 @@ const listingModel = require("../Models/listing.model.js")
 
 module.exports.alllistings = async (req, res) => {
    const allListings = await listingModel.find({});
-    res.render("listing/index.ejs", { allListings })
-}
+    res.render("listing/index.ejs", { allListings });
+};
 
-module.exports.addnewListForm = (req, res) => {
-    res.render("listing/new.ejs")
-}
+module.exports.getlistById = async (req, res) => {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(404).render("listing/404.ejs");
+    }
+
+    const particularList = await listingModel
+        .findById(id)
+        .populate({
+            path: "owner",
+            model: "user"
+        })
+        .populate({
+            path: "reviews",
+            populate: {
+                path: "owner",
+                model: "user"
+            }
+        });
+
+    if (!particularList) {
+        req.flash("error", "Listing does not exist");
+        return res.redirect("/listings");
+    }
+
+    res.render("listing/show.ejs", { particularList });
+};
 
 module.exports.getlistById =async (req, res) => {
           const id = req.params.id;
@@ -26,18 +51,20 @@ module.exports.getlistById =async (req, res) => {
 }
 
 module.exports.createList = async (req, res, next) => {
-   const { title, description, price, image, location, country } = req.body;
-    const newList = await listingModel.create({
+  req.flash("success","image is uploaded successfully")
+   const { title, description, price,location, country } = req.body;
+     await listingModel.create({
         title,
         description,
-        image,
         price,
-        image,
+        image: {
+            url: req.file.path,
+            filename:req.file.filename
+        },
         location,
-        country
+        country,
+        owner:req.user._id
     })
-    newList.owner = req.user._id;
-    await newList.save()
     req.flash("success","New listing added successfully")
     res.redirect("/listings")
 }

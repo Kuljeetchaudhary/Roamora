@@ -7,6 +7,8 @@ const { isLoggedIn, isOwner }  = require("../Middlewares/auth.middleware.js")
 
 const listingControllers = require("../Controllers/listings.controllers.js")
 
+const upload = require("../Middlewares/multer.middleware.js")
+
 /**
  * lisiting home page
  * GET --> /lisintgs
@@ -30,7 +32,7 @@ Router.get("/:id", ApiError(listingControllers.getlistById));
  * create listing route
  * POST -->  /listings/create
  */
-Router.post("/create", isLoggedIn,validateListing, ApiError(listingControllers.createList))
+Router.post("/create", isLoggedIn,validateListing,upload.single("image"), ApiError(listingControllers.createList))
 
 
 /**
