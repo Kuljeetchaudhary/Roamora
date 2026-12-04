@@ -19,7 +19,7 @@ Router.get("/", ApiError(listingControllers.alllistings))
  * new listing add route
  * GET --> /listings/mew
  */
-Router.get("/new",isLoggedIn,ApiError(listingControllers.addnewListForm))
+Router.get("/new", isLoggedIn, ApiError(listingControllers.addnewListingForm))
 
 
 /**

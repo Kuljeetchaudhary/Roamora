@@ -6,6 +6,7 @@ const path = require("path")
 const methodiOverride = require("method-override")
 const ejsMate = require("ejs-mate")
 const session = require("express-session")
+const MongoStore = require('connect-mongo').default;
 const flash = require("connect-flash")
 const userModel = require("./Models/user.model.js")
 const passport = require("passport")
@@ -24,9 +25,19 @@ const userRouter = require("./Routes/user.routes.js")
 const app = express()
 const PORT = process.env.PORT || 3000;
 
+const store = MongoStore.create({
+    mongoUrl: process.env.MONGODB_CONNECTION_URL,
+    crypto: {
+        secret: process.env.SESSION_SECRET_KEY
+    },
+    touchAfter: 24 * 3600
+})
+store.on("error", (error) => {
+    console.log("OOPS SOME ERROR OCCURED FROM MONGO STORE",error)
+})
 
 const options = {
-    secure: true,
+    store,
     secret: process.env.SESSION_SECRET_KEY,
     resave: false,
     saveUninitialized: true,
@@ -36,6 +47,7 @@ const options = {
 
     }
 }
+
 app.use(session(options))
 app.use(flash())
 

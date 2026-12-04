@@ -1,6 +1,10 @@
 const mongoose = require("mongoose")
 const listingModel = require("../Models/listing.model.js")
 
+module.exports.addnewListingForm = (req, res) => {
+    res.render("listing/new.ejs")
+}
+
 module.exports.alllistings = async (req, res) => {
    const allListings = await listingModel.find({});
     res.render("listing/index.ejs", { allListings });
@@ -8,12 +12,10 @@ module.exports.alllistings = async (req, res) => {
 
 module.exports.getlistById = async (req, res) => {
     const { id } = req.params;
-
-    if (!mongoose.Types.ObjectId.isValid(id)) {
+   if (!mongoose.Types.ObjectId.isValid(id)) {
         return res.status(404).render("listing/404.ejs");
     }
-
-    const particularList = await listingModel
+ const particularList = await listingModel
         .findById(id)
         .populate({
             path: "owner",
