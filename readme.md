@@ -1,5 +1,8 @@
 # 🏡 Roamora – Airbnb Inspired Listing Platform
 
+# DEPLOYED ON RENDER -  https://roamora-qlup.onrender.com
+
+
 **Discover stays. Explore places. Travel with Roamora.**
 
 Roamora is an Airbnb-inspired accommodation listing web application built using **Node.js, Express.js, MongoDB, Mongoose, and EJS**. It allows users to explore available property listings and perform CRUD (Create, Read, Update, Delete) operations through a clean and user-friendly interface.
